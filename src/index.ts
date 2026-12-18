@@ -67,4 +67,4 @@ app.event(`member_joined_channel`, async ({ event, say, logger }) => {
     }
     })
 
-
+export default {fetch: receiver.fetch}

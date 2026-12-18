@@ -55,4 +55,5 @@ app.event(`member_joined_channel`, async ({ event, say, logger }) => {
         await say(`Welcome to the channel, <@${event.user}>!`);
     }
 });
+export default { fetch: receiver.fetch };
 //# sourceMappingURL=index.js.map
