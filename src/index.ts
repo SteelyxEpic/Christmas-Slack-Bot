@@ -1,11 +1,16 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
+import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
+
+const receiver = new VercelReceiver();
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
   signingSecret: process.env.SLACK_SIGNING_SECRET!,
+  receiver,
+  deferInitialization: true,
 });
 
 app.message(/merry christmas/i, async ({ message, say }) => {
@@ -55,22 +60,11 @@ app.command("/tyofight", async ({ command, ack, respond}) => {
         
     });
 });
-(async () => {
-    app.event(`member_joined_channel`, async ({ event, say, logger }) => {
+app.event(`member_joined_channel`, async ({ event, say, logger }) => {
     logger.info("Member joined event received!");
     if (event.channel === process.env.CHANNEL_ID) {
         await say(`Welcome to the channel, <@${event.user}>!`);
     }
     })
 
-  await app.start(process.env.PORT || 3000);
-
-  app.logger.info("⚡️ Bolt app is running!");
-await app.client.chat.postMessage({
-    channel: process.env.CHANNEL_ID!,
-    text: "Bot is now online!"
-});
-
-app.logger.info("Startup message sent!");
-})();
 
