@@ -1,5 +1,6 @@
 ## The most Epic Christmas Slack Bot Ever!
-A slack bot that introduce people and has some festive functions :3\
+A slack bot that introduce people and has some festive functions :3
+Hosted with Vercel and coded in typescript
 
 <img width="1011" height="285" alt="image" src="https://github.com/user-attachments/assets/b7bff388-3dac-4e37-86a4-c6eeffde2e25" />
 
