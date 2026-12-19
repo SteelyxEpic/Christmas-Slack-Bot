@@ -69,12 +69,26 @@ app.event("reaction_added", async ({ event, client, logger }) => {
         if (event.item.type !== "message") return;
         const auth = await client.auth.test();
         if (event.item_user !== auth.user_id || event.user === auth.user_id) return;
-        logger.info(`Reaction: ${event.reaction}`);
-        logger.info(`Reacted by: ${event.user}`);
+        var text = "";
+        switch (event.reaction) {
+            case "heart":
+                text = "I love you too!";
+                break;
+            case "cookie":
+                text = "Cookie!?! Yum! :blobby-yum:";
+                break;
+            case "santa":
+                text = "SANTAAAAA!!!!! WHERE ARE MY PRESENTS?!?! :sob:";
+                break;
+           default:
+                text = "Ooooo A reaction! Thanks for that!!~ :sparkling_heart: ";
+                break;
+        }
 
         await client.chat.postMessage({
             channel: event.item.channel,
-            text: `<@${event.user}> reacted with :${event.reaction}:!`
+            thread_ts: event.item.ts,
+            text: text
         });
 
     } catch (error) {
