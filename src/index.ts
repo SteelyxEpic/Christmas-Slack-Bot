@@ -66,7 +66,7 @@ app.message(/nuh uh/i, async ({ message, say, client }) => {
 
 app.message(/tyo/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
-    await say(`That's me! :sparkling_heart:.....\n orrrrrrr you mean my creator <@Tyo Epic>? :blobby-sob:`);
+    await say(`That's me! :sparkling_heart:.....\n orrrrrrr you mean my creator <@U0A3SHP6HLH>? :blobby-sob:`);
     await client.reactions.add({
         channel: message.channel,
         timestamp: message.ts,
@@ -149,7 +149,7 @@ app.command("/tyowelcome", async ({ command, ack, respond}) => {
     const input = command.text.trim().replace(/^@/, "");
 
     await respond({
-        text: `<@${command.user_id}> welcomes you, <@${input}>! ${command.user_id}`,
+        text: `<@${command.user_id}> welcomes you, <@${input}>!`,
         response_type: "in_channel",
         
     });
