@@ -13,10 +13,45 @@ const app = new App({
   deferInitialization: true,
 });
 
-app.message(/merry christmas/i, async ({ message, say }) => {
+app.message(/merry christmas/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
 
     await say("Merry Christmas!");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "christmas_tree"
+    });
+});
+
+app.message(/cookie/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "cookie"
+    });
+});
+
+app.message(/santa/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("Santa :santa:!?!  WHERE ARE MY PRESENTS?!?! :sob:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "santa"
+    });
+});
+
+app.message(/nuh uh/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("yuh uh");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "nou"
+    });
 });
 
 app.command("/tyohelp", async ({ command, ack, respond }) => {
