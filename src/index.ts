@@ -36,7 +36,17 @@ app.message(/cookie/i, async ({ message, say, client }) => {
 
 app.message(/santa/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
-    await say("Santa :santa:!?!  WHERE ARE MY PRESENTS?!?! :sob:");
+    await say("Santa :santa:!?!  WHERE?!?! I NEED MY PRESENTS! :sob:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "santa"
+    });
+});
+
+app.message(/ho ho ho/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("Santa :santa:!?! IS THAT YOU?!?! WHERE ARE MY PRESENTS?!?! :sob:");
     await client.reactions.add({
         channel: message.channel,
         timestamp: message.ts,
@@ -57,7 +67,8 @@ app.message(/nuh uh/i, async ({ message, say, client }) => {
 app.event("reaction_added", async ({ event, client, logger }) => {
     try {
         if (event.item.type !== "message") return;
-
+        const auth = await client.auth.test();
+        if (event.item_user !== auth.user_id || event.user === auth.user_id) return;
         logger.info(`Reaction: ${event.reaction}`);
         logger.info(`Reacted by: ${event.user}`);
 
