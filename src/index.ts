@@ -64,6 +64,25 @@ app.message(/nuh uh/i, async ({ message, say, client }) => {
     });
 });
 
+app.message(/tyo/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("That's me! :sparkling_heart:.....\n orrrrrrr you mean my creator <@Tyo Epic>? :blobby-sob:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "nou"
+    });
+});
+
+app.message(/run/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("why are you running?!?! :sob:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "stop"
+    });
+});
 app.event("reaction_added", async ({ event, client, logger }) => {
     try {
         if (event.item.type !== "message") return;
@@ -72,6 +91,7 @@ app.event("reaction_added", async ({ event, client, logger }) => {
         var text = "";
         switch (event.reaction) {
             case "heart":
+            case "sparkling_heart":
                 text = "I love you too!";
                 break;
             case "cookie":
@@ -80,7 +100,15 @@ app.event("reaction_added", async ({ event, client, logger }) => {
             case "santa":
                 text = "SANTAAAAA!!!!! WHERE ARE MY PRESENTS?!?! :sob:";
                 break;
-           default:
+            case "ohneheart":
+                text = "Thank you for participating in Atlantis! :ohneheart: ";
+                break;
+            case "im_fucking_sobbing":
+            case "sob":
+            case "sobspin":
+                text = "Oh noes, why are you sobbing? :sob: ";
+                break;
+            default:
                 text = "Ooooo A reaction! Thanks for that!!~ :sparkling_heart: ";
                 break;
         }

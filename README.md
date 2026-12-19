@@ -15,8 +15,10 @@ Hosted with Vercel and coded in typescript
 <img width="384" height="74" alt="image" src="https://github.com/user-attachments/assets/9a551579-2599-4f7c-a179-ff304b47d627" />
 
 ## Other stuff
-Wish it a merry christmas
-Or give him a cookie (reactions)
-Or say nuh uh
-Or reveal yourself to be santa (how does he laugh or how does he look like)
+Wish it a merry christmas\
+Or give him a cookie (reactions)\
+Or say nuh uh\
+Or reveal yourself to be santa (how does he laugh or how does he look like)\
 and much more! (find out by reacting with emojis or random text :3)
+
+Psst there might be a hack club atlantis easter egg too :3
