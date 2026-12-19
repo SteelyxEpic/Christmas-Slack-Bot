@@ -147,8 +147,9 @@ app.command("/tyowelcome", async ({ command, ack, respond}) => {
     await ack();
 
     const input = command.text.trim().replace(/^@/, "");
+
     await respond({
-        text: `<@${command.user_id}> welcomes you, <@${input}>!`,
+        text: `<@${command.user_id}> welcomes you, <@${input}>! command.user_id`,
         response_type: "in_channel",
         
     });
