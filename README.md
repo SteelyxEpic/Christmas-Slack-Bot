@@ -21,4 +21,6 @@ Or say nuh uh\
 Or reveal yourself to be santa (how does he laugh or how does he look like)\
 and much more! (find out by reacting with emojis or random text :3)
 
-Psst there might be a hack club atlantis easter egg too :3
+Psst there might be a hack club atlantis easter egg too :3\
+hint maybe :p :\
+<img width="189" height="34" alt="image" src="https://github.com/user-attachments/assets/416e571f-647b-4b69-8edc-aa71e127e75b" />
