@@ -54,6 +54,23 @@ app.message(/nuh uh/i, async ({ message, say, client }) => {
     });
 });
 
+app.event("reaction_added", async ({ event, client, logger }) => {
+    try {
+        if (event.item.type !== "message") return;
+
+        logger.info(`Reaction: ${event.reaction}`);
+        logger.info(`Reacted by: ${event.user}`);
+
+        await client.chat.postMessage({
+            channel: event.item.channel,
+            text: `<@${event.user}> reacted with :${event.reaction}:!`
+        });
+
+    } catch (error) {
+        logger.error("Reaction event error:", error);
+    }
+});
+
 app.command("/tyohelp", async ({ command, ack, respond }) => {
     // Acknowledge the command
     await ack();
