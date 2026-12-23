@@ -1,5 +1,5 @@
 import { App } from "@slack/bolt";
-import { config } from "dotenv";
+import { config } from "dotenv"; 
 import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
@@ -132,7 +132,7 @@ app.command("/tyohelp", async ({ command, ack, respond }) => {
     await respond({
         text: `Hello, <@${command.user_id}>! Here's what I can do!:\n
 /tyowelcome [user]\n
-/tyofight [rock/paper/scissor]`,
+/tyofight [rock/paper/scissors]`,
         response_type: "in_channel"
     });
 });
