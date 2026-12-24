@@ -260,7 +260,7 @@ app.event(`member_joined_channel`, async ({ event, say, logger }) => {
     })
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://github.io",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
@@ -269,12 +269,12 @@ export default {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
 
-    // 1. Browser security check (CORS preflight)
+    // 1. Handle browser CORS preflight check for /gift
     if (req.method === "OPTIONS" && url.pathname.endsWith("/gift")) {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
-    // 2. Request coming from your HTML form
+    // 2. Handle new gift POST from your HTML form
     if (req.method === "POST" && url.pathname.endsWith("/gift")) {
       try {
         const body = (await req.json()) as { name?: string; message?: string };
@@ -285,12 +285,13 @@ export default {
           status: 200,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
-      } catch {
+      } catch (err) {
+        console.error("Gift webhook error:", err);
         return new Response("Bad request", { status: 400, headers: corsHeaders });
       }
     }
 
-    // 3. Normal Slack events & slash commands
+    // 3. Forward all other requests (events, slash commands) to Slack
     return receiver.fetch(req);
   },
 };
