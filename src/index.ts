@@ -79,12 +79,15 @@ async function getGifts() {
   return snapshot.exists() ? snapshot.val() : null;
 }
 
-app.message(/firebase/i, async ({ message, say, client }) => {
+app.message(/christmas tree/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
-    await say("Currently the firebase has this information: ");
     const gifts = await getGifts();
+    const giftamount = Object.keys(gifts).length
+    await say(`Currently there's ${giftamount} gifts on the tree!: `);
   for (const [id, gift] of Object.entries(gifts)) {
-    await say(`-${JSON.stringify(gift, null, 2)}`);
+        const giftName = (gift as { name?: string })?.name ?? "Unknown";
+        const giftMessage = (gift as { message?: string })?.message ?? "Unknown";
+    await say(`${giftName}:\n${giftMessage}`);
   }
     
 });
