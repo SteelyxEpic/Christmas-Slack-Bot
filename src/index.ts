@@ -8,7 +8,7 @@ import {
   ref,
   get,
   onValue,
-  onChildChanged,
+  onChildAdded,
   type DatabaseReference,
   type DataSnapshot,
 } from "firebase/database";
@@ -69,7 +69,7 @@ export async function broadcastToJoinedChannels(text: string) {
   }
 }
 
-onChildChanged(giftsRef, (snapshot: DataSnapshot) => {
+onChildAdded(giftsRef, (snapshot: DataSnapshot) => {
   const updatedGift = snapshot.val();
   broadcastToJoinedChannels(`Gift ${snapshot.key} was updated:` + updatedGift);
 });
@@ -231,6 +231,14 @@ app.command("/tyowelcome", async ({ command, ack, respond}) => {
         response_type: "in_channel",
         
     });
+});
+
+app.command("/tyobroadcast", async ({ command, ack, respond}) => {
+    await ack();
+
+    const input = command.text.trim();
+
+    broadcastToJoinedChannels(input)
 });
 app.command("/tyofight", async ({ command, ack, respond}) => {
     await ack();
