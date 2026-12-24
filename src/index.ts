@@ -4,6 +4,7 @@ import { config } from "dotenv";
 import { VercelReceiver } from "@vercel/slack-bolt";
 import { initializeApp } from 'firebase/app';
 import {
+    push,
   getDatabase,
   ref,
   get,
@@ -68,11 +69,6 @@ export async function broadcastToJoinedChannels(text: string) {
     }
   }
 }
-
-onChildAdded(giftsRef, (snapshot: DataSnapshot) => {
-  const updatedGift = snapshot.val();
-  broadcastToJoinedChannels(`Gift ${snapshot.key} was updated:` + updatedGift);
-});
 
 async function getGifts() {
   const snapshot = await get(giftsRef);
@@ -238,7 +234,58 @@ app.command("/tyobroadcast", async ({ command, ack, respond}) => {
 
     const input = command.text.trim();
 
-    await broadcastToJoinedChannels(input)
+    await broadcastToJoinedChannels(`<@${command.user_id}> has spoken!\n${input}`)
+});
+
+app.command("/tyogift", async ({ command, ack, respond, client, body}) => {
+    await ack();
+
+    const input = command.text.trim();
+
+     await client.views.open({
+    trigger_id: body.trigger_id,
+    view: {
+      type: 'modal',
+      callback_id: 'gift_modal',
+      title: { type: 'plain_text', text: 'Create Ticket' },
+      submit: { type: 'plain_text', text: 'Submit' },
+      blocks: [
+        {
+          type: 'input',
+          block_id: 'name_block',
+          label: { type: 'plain_text', text: 'Name' },
+          element: { type: 'plain_text_input', action_id: 'name_input' }
+        },
+        {
+          type: 'input',
+          block_id: 'message_block',
+          label: { type: 'plain_text', text: 'Message' },
+          element: { type: 'plain_text_input', action_id: 'message_input', multiline: true }
+        }
+      ]
+    }
+  });
+});
+function randInt(min: number, max: number): number {
+  // Inclusive min and max; avoid Math.round() for bias reasons
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+app.view('gift_modal', async ({ ack, view }) => {
+  await ack();
+
+  const name = view.state.values.name_block?.name_input?.value ?? '';
+  const message = view.state.values.message_block?.message_input?.value ?? '';
+        await broadcastToJoinedChannels(
+          `:gift: *New gift just came from ${name || "Anonymous"}!~*\n${message || ""}`
+        );
+    await push(giftsRef, {
+  name: name,
+  message: message,
+        picture: "purple.png",
+        x: randInt(1, 100),
+        y: randInt(1, 100)
+});
+
 });
 app.command("/tyofight", async ({ command, ack, respond}) => {
     await ack();
@@ -269,17 +316,15 @@ export default {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
 
-    // 1. Handle browser CORS preflight check for /gift
     if (req.method === "OPTIONS" && url.pathname.endsWith("/gift")) {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
-    // 2. Handle new gift POST from your HTML form
     if (req.method === "POST" && url.pathname.endsWith("/gift")) {
       try {
         const body = (await req.json()) as { name?: string; message?: string };
         await broadcastToJoinedChannels(
-          `🎁 *New gift from ${body.name || "Anonymous"}!*\n${body.message || ""}`
+          `:gift: *New gift just came from ${body.name || "Anonymous"}!~*\n${body.message || ""}`
         );
         return new Response(JSON.stringify({ ok: true }), {
           status: 200,
@@ -291,7 +336,6 @@ export default {
       }
     }
 
-    // 3. Forward all other requests (events, slash commands) to Slack
     return receiver.fetch(req);
   },
 };
