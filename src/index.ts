@@ -81,12 +81,12 @@ async function getGifts() {
 
 app.message(/firebase/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
-    await say("Currently the firebase has this information: "  + getGifts());
+    const gifts = await getGifts();
+    await say("Currently the firebase has this information: "  + gifts);
 });
 
 app.message(/merry christmas/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
-    broadcastToJoinedChannels("Merry Christmas!");
     await say("Merry Christmas!");
     await client.reactions.add({
         channel: message.channel,
