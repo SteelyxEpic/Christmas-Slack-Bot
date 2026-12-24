@@ -40,10 +40,6 @@ const app = new App({
   deferInitialization: true,
 });
 
-onChildChanged(giftsRef, (snapshot: DataSnapshot) => {
-  const updatedGift = snapshot.val();
-  console.log(`Gift ${snapshot.key} was updated:`, updatedGift);
-});
 
 async function getJoinedChannelIds(): Promise<string[]> {
   const ids: string[] = [];
@@ -73,6 +69,10 @@ export async function broadcastToJoinedChannels(text: string) {
   }
 }
 
+onChildChanged(giftsRef, (snapshot: DataSnapshot) => {
+  const updatedGift = snapshot.val();
+  broadcastToJoinedChannels(`Gift ${snapshot.key} was updated:` + updatedGift);
+});
 
 app.message(/merry christmas/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
