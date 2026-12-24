@@ -1,6 +1,33 @@
 import { App } from "@slack/bolt";
+import { WebClient } from "@slack/web-api";
 import { config } from "dotenv"; 
 import { VercelReceiver } from "@vercel/slack-bolt";
+import { initializeApp } from 'firebase/app';
+import {
+  getDatabase,
+  ref,
+  get,
+  onValue,
+  onChildChanged,
+  type DatabaseReference,
+  type DataSnapshot,
+} from "firebase/database";
+
+const firebaseConfig = {
+  apiKey: process.env.FIREBASE_API_KEY!,
+    authDomain: "chrihmahtree.firebaseapp.com",
+    databaseURL: "https://chrihmahtree-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "chrihmahtree",
+    storageBucket: "chrihmahtree.firebasestorage.app",
+    messagingSenderId: "386765378588",
+    appId: "1:386765378588:web:e0e8eceb8748f09eeb7bd9",
+    measurementId: "G-B3VMCYM2L5"
+};
+
+const firebaseapp = initializeApp(firebaseConfig);
+const db = getDatabase(firebaseapp);
+
+const giftsRef: DatabaseReference = ref(db, "gifts");
 
 config();
 
@@ -13,9 +40,43 @@ const app = new App({
   deferInitialization: true,
 });
 
+onChildChanged(giftsRef, (snapshot: DataSnapshot) => {
+  const updatedGift = snapshot.val();
+  console.log(`Gift ${snapshot.key} was updated:`, updatedGift);
+});
+
+async function getJoinedChannelIds(): Promise<string[]> {
+  const ids: string[] = [];
+
+  for await (const page of app.client.paginate("users.conversations", {
+    types: "public_channel,private_channel",
+    exclude_archived: true,
+  })) {
+    const channels = (page as { channels?: Array<{ id?: string }> }).channels ?? [];
+    for (const channel of channels) {
+      if (channel.id) ids.push(channel.id);
+    }
+  }
+
+  return ids;
+}
+
+export async function broadcastToJoinedChannels(text: string) {
+  const channelIds = await getJoinedChannelIds();
+
+  for (const channelId of channelIds) {
+    try {
+      await app.client.chat.postMessage({ channel: channelId, text });
+    } catch (err) {
+      console.error(`Failed to post in ${channelId}:`, err);
+    }
+  }
+}
+
+
 app.message(/merry christmas/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
-
+    broadcastToJoinedChannels("Merry Christmas!");
     await say("Merry Christmas!");
     await client.reactions.add({
         channel: message.channel,
