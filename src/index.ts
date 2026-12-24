@@ -74,6 +74,16 @@ onChildChanged(giftsRef, (snapshot: DataSnapshot) => {
   broadcastToJoinedChannels(`Gift ${snapshot.key} was updated:` + updatedGift);
 });
 
+async function getGifts() {
+  const snapshot = await get(giftsRef);
+  return snapshot.exists() ? snapshot.val() : null;
+}
+
+app.message(/firebase/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("Currently the firebase has this information: "  + getGifts());
+});
+
 app.message(/merry christmas/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
     broadcastToJoinedChannels("Merry Christmas!");
