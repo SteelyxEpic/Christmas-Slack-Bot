@@ -238,7 +238,7 @@ app.command("/tyobroadcast", async ({ command, ack, respond}) => {
 
     const input = command.text.trim();
 
-    broadcastToJoinedChannels(input)
+    await broadcastToJoinedChannels(input)
 });
 app.command("/tyofight", async ({ command, ack, respond}) => {
     await ack();
@@ -259,4 +259,38 @@ app.event(`member_joined_channel`, async ({ event, say, logger }) => {
     }
     })
 
-export default {fetch: receiver.fetch}
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
+export default {
+  async fetch(req: Request): Promise<Response> {
+    const url = new URL(req.url);
+
+    // 1. Browser security check (CORS preflight)
+    if (req.method === "OPTIONS" && url.pathname.endsWith("/gift")) {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    // 2. Request coming from your HTML form
+    if (req.method === "POST" && url.pathname.endsWith("/gift")) {
+      try {
+        const body = (await req.json()) as { name?: string; message?: string };
+        await broadcastToJoinedChannels(
+          `🎁 *New gift from ${body.name || "Anonymous"}!*\n${body.message || ""}`
+        );
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      } catch {
+        return new Response("Bad request", { status: 400, headers: corsHeaders });
+      }
+    }
+
+    // 3. Normal Slack events & slash commands
+    return receiver.fetch(req);
+  },
+};
