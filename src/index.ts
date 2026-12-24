@@ -82,7 +82,10 @@ async function getGifts() {
 app.message(/firebase/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
     const gifts = await getGifts();
-    await say("Currently the firebase has this information: "  + gifts);
+      Object.entries(gifts).forEach(([id, gift]: [string, any]) => {
+    console.log(id, gift.name, gift.message);
+  });
+    await say("Currently the firebase has this information: "  + JSON.stringify(gifts, null, 2));
 });
 
 app.message(/merry christmas/i, async ({ message, say, client }) => {
