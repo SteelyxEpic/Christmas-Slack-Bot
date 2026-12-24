@@ -260,7 +260,7 @@ app.event(`member_joined_channel`, async ({ event, say, logger }) => {
     })
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://github.io",
+  "Access-Control-Allow-Origin": "https://steelyxepic.github.io",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
