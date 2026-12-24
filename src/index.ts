@@ -229,7 +229,7 @@ app.command("/tyowelcome", async ({ command, ack, respond}) => {
     });
 });
 
-app.command("/tyobroadcast", async ({ command, ack, respond}) => {
+app.command("/tyobroadcast", async ({ command, ack}) => {
     await ack();
 
     const input = command.text.trim();
@@ -237,17 +237,15 @@ app.command("/tyobroadcast", async ({ command, ack, respond}) => {
     await broadcastToJoinedChannels(`<@${command.user_id}> has spoken!\n${input}`)
 });
 
-app.command("/tyogift", async ({ command, ack, respond, client, body}) => {
+app.command("/tyogift", async ({ack, client, body}) => {
     await ack();
-
-    const input = command.text.trim();
 
      await client.views.open({
     trigger_id: body.trigger_id,
     view: {
       type: 'modal',
       callback_id: 'gift_modal',
-      title: { type: 'plain_text', text: 'Create Ticket' },
+      title: { type: 'plain_text', text: 'Create new gift' },
       submit: { type: 'plain_text', text: 'Submit' },
       blocks: [
         {
