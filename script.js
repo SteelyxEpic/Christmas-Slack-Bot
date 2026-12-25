@@ -16,6 +16,7 @@ const count = document.getElementById("count");
 const hint = document.getElementById("hint");
 const hangButton = document.getElementById("hangButton");
 const cancelButton = document.getElementById("cancelButton");
+const picker = document.getElementById('picker');
  
 const writeBox = document.getElementById("writeBox");
 const form = document.getElementById("form");
@@ -40,9 +41,38 @@ audio.forEach((audios) => {
   audios.volume = 0.2;
 });
 
+const allgifts = [
+  { file: 'blue.png', alt: 'Gift 1' },
+  { file: 'green.png', alt: 'Gift 2' },
+  { file: 'purple.png', alt: 'Gift 3' },
+  { file: 'redfirecracker.png', alt: 'Gift 4' },
+  { file: 'yellowfirecracker.png', alt: 'Gift 5' },
+  { file: 'bluefirecracker.png', alt: 'Gift 6' },
+  { file: 'miffy.png', alt: 'Gift 7' }
+];
+
+function addGiftOption(filename, altText) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  const img = document.createElement('img');
+
+  input.type = 'radio';
+  input.name = 'gift';
+  input.value = filename;
+
+  img.src = `gifts/${filename}`;
+  img.alt = altText;
+
+  label.appendChild(input);
+  label.appendChild(img);
+  picker.appendChild(label);
+}
+
+allgifts.forEach(gift => addGiftOption(gift.file, gift.alt));
+
 function showGift(gift) {
     const image = document.createElement("img");
-    image.src = gift.picture;
+    image.src = "gifts/" + gift.picture;
     image.className = "gift";
     image.style.left = gift.x + "%";
     image.style.top = gift.y + "%";
