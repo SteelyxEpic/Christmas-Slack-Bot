@@ -113,7 +113,34 @@ app.message(/new years/i, async ({ message, say, client }) => {
     await client.reactions.add({
         channel: message.channel,
         timestamp: message.ts,
-        name: "christmas_tree"
+        name: "firecracker"
+    });
+});
+app.message(/halloween/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("Happy Halloween! :jack_o_lantern:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "jack_o_lantern"
+    });
+});
+app.message(/easter/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("Happy Easter! :nest_egg:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "nest_egg"
+    });
+});
+app.message(/easter bunny/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("OMG IT'S THE EASTER BUNNY, I WANT MY CHOCHY EGGS");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "nest_egg"
     });
 });
 app.message(/cookie/i, async ({ message, say, client }) => {
