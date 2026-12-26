@@ -138,13 +138,13 @@ form.addEventListener("submit", async (event) => {
         x: tapX,
         y: tapY
     });
+    messageInput.value = "";
+    writeBox.close();
     await fetch("https://christmas-slack-bot.vercel.app/gift", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name, message }),
   });
-    messageInput.value = "";
-    writeBox.close();
 });
 
 formCancel.addEventListener("click", function () {
