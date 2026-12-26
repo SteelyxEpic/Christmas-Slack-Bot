@@ -13,6 +13,8 @@ import {
   type DatabaseReference,
   type DataSnapshot,
 } from "firebase/database";
+import fs from "fs";
+import path from "path";
 
 const firebaseConfig = {
   apiKey: process.env.FIREBASE_API_KEY!,
@@ -237,30 +239,36 @@ app.command("/tyobroadcast", async ({ command, ack}) => {
     await broadcastToJoinedChannels(`<@${command.user_id}> has spoken!\n${input}`)
 });
 
-const fs = require('fs');
-const path = require('path');
-
 app.command("/tyogift", async ({ack, client, body}) => {
     await ack();
 
-    const giftsDir = path.join(__dirname, 'gifts');
+    const giftsDir = path.join(process.cwd(), "gifts");
 
-      const files = fs.readdirSync(giftsDir).filter((file: string)  => {
-    const fullPath = path.join(giftsDir, file);
-    return !file.startsWith('.') && fs.statSync(fullPath).isFile();
-  });
+    const files = fs.existsSync(giftsDir)
+      ? fs.readdirSync(giftsDir).filter((file: string) => {
+          const fullPath = path.join(giftsDir, file);
+          return !file.startsWith(".") && fs.statSync(fullPath).isFile();
+        })
+      : [];
 
-    const giftOptions = files.length > 0
-    ? files.slice(0, 100).map((file: string)  => { 
-        const label = path.parse(file).name
-        .replace(/[-_]/g, ' ')
-        .slice(0, 75);
-        return {
-          text: { type: 'plain_text', text: label },
-          value: file.slice(0, 150)
-        };
-      })
-    : [{ text: { type: 'plain_text', text: 'No gifts available' }, value: 'none' }];
+    const giftOptions =
+      files.length > 0
+        ? files.slice(0, 100).map((file: string) => {
+            const label = path
+              .parse(file)
+              .name.replace(/[-_]/g, " ")
+              .slice(0, 75);
+            return {
+              text: { type: "plain_text" as const, text: label },
+              value: file.slice(0, 150),
+            };
+          })
+        : [
+            {
+              text: { type: "plain_text" as const, text: "No gifts available" },
+              value: "purple.png",
+            },
+          ];
 
      await client.views.open({
     trigger_id: body.trigger_id,
