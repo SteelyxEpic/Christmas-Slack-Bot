@@ -143,7 +143,7 @@ form.addEventListener("submit", async (event) => {
     await fetch("https://christmas-slack-bot.vercel.app/gift", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, message }),
+    body: JSON.stringify({ name, message, picture }),
   });
 });
 
