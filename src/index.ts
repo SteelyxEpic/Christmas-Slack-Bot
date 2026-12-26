@@ -237,8 +237,30 @@ app.command("/tyobroadcast", async ({ command, ack}) => {
     await broadcastToJoinedChannels(`<@${command.user_id}> has spoken!\n${input}`)
 });
 
+const fs = require('fs');
+const path = require('path');
+
 app.command("/tyogift", async ({ack, client, body}) => {
     await ack();
+
+    const giftsDir = path.join(__dirname, 'gifts');
+
+      const files = fs.readdirSync(giftsDir).filter((file: string)  => {
+    const fullPath = path.join(giftsDir, file);
+    return !file.startsWith('.') && fs.statSync(fullPath).isFile();
+  });
+
+    const giftOptions = files.length > 0
+    ? files.slice(0, 100).map((file: string)  => { 
+        const label = path.parse(file).name
+        .replace(/[-_]/g, ' ')
+        .slice(0, 75);
+        return {
+          text: { type: 'plain_text', text: label },
+          value: file.slice(0, 150)
+        };
+      })
+    : [{ text: { type: 'plain_text', text: 'No gifts available' }, value: 'none' }];
 
      await client.views.open({
     trigger_id: body.trigger_id,
@@ -248,6 +270,17 @@ app.command("/tyogift", async ({ack, client, body}) => {
       title: { type: 'plain_text', text: 'Create new gift' },
       submit: { type: 'plain_text', text: 'Submit' },
       blocks: [
+        {
+          type: 'input',
+          block_id: 'gift_block',
+          label: { type: 'plain_text', text: 'Select Gift' },
+          element: {
+            type: 'static_select',
+            action_id: 'gift_select',
+            placeholder: { type: 'plain_text', text: 'Choose a gift' },
+            options: giftOptions
+          }
+        },
         {
           type: 'input',
           block_id: 'name_block',
@@ -273,13 +306,14 @@ app.view('gift_modal', async ({ ack, view }) => {
 
   const name = view.state.values.name_block?.name_input?.value ?? '';
   const message = view.state.values.message_block?.message_input?.value ?? '';
+  const gift = view.state.values.gift_block?.gift_select?.value ?? 'purple.png';
         await broadcastToJoinedChannels(
           `:gift: *New gift just came from ${name || "Anonymous"}!~*\n${message || ""}`
         );
     await push(giftsRef, {
   name: name,
   message: message,
-        picture: "purple.png",
+        picture: gift,
         x: randInt(1, 100),
         y: randInt(1, 100)
 });
@@ -290,7 +324,6 @@ app.command("/tyofight", async ({ command, ack, respond}) => {
     var choices = ["rock", "paper", "scissors"];
     var botChoice = choices[getRandomInt(0, 2)];
     var userChoice = command.text.trim().toLowerCase();
-    const input = command.text.trim()
     await respond({
         text: `<@${command.user_id}>, I choose ${botChoice}! You chose ${userChoice}!\n So ${botChoice === userChoice ? "we tie!" : (botChoice === "rock" && userChoice === "scissors") || (botChoice === "paper" && userChoice === "rock") || (botChoice === "scissors" && userChoice === "paper") ? "I win! :3" : "I lost!?!? ;-;"}`,
         response_type: "in_channel",
