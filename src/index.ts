@@ -13,8 +13,6 @@ import {
   type DatabaseReference,
   type DataSnapshot,
 } from "firebase/database";
-import fs from "fs";
-import path from "path";
 
 const firebaseConfig = {
   apiKey: process.env.FIREBASE_API_KEY!,
@@ -238,37 +236,17 @@ app.command("/tyobroadcast", async ({ command, ack}) => {
 
     await broadcastToJoinedChannels(`<@${command.user_id}> has spoken!\n${input}`)
 });
-
 app.command("/tyogift", async ({ack, client, body}) => {
     await ack();
-
-    const giftsDir = path.join(process.cwd(), "gifts");
-
-    const files = fs.existsSync(giftsDir)
-      ? fs.readdirSync(giftsDir).filter((file: string) => {
-          const fullPath = path.join(giftsDir, file);
-          return !file.startsWith(".") && fs.statSync(fullPath).isFile();
-        })
-      : [];
-
-    const giftOptions =
-      files.length > 0
-        ? files.slice(0, 100).map((file: string) => {
-            const label = path
-              .parse(file)
-              .name.replace(/[-_]/g, " ")
-              .slice(0, 75);
-            return {
-              text: { type: "plain_text" as const, text: label },
-              value: file.slice(0, 150),
-            };
-          })
-        : [
-            {
-              text: { type: "plain_text" as const, text: "No gifts available" },
-              value: "purple.png",
-            },
-          ];
+const giftOptions = [
+  { text: { type: "plain_text" as const, text: "Blue Gift" }, value: "blue.png" },
+  { text: { type: "plain_text" as const, text: "Green Gift" }, value: "green.png" },
+  { text: { type: "plain_text" as const, text: "Purple Gift" }, value: "purple.png" },
+  { text: { type: "plain_text" as const, text: "Red Firecracker" }, value: "redfirecracker.png" },
+  { text: { type: "plain_text" as const, text: "Yellow Firecracker" }, value: "yellowfirecracker.png" },
+  { text: { type: "plain_text" as const, text: "Blue Firecracker" }, value: "bluefirecracker.png" },
+  { text: { type: "plain_text" as const, text: "Miffy Gift" }, value: "miffy.png" },
+];
 
      await client.views.open({
     trigger_id: body.trigger_id,
