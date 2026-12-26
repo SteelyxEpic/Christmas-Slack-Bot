@@ -41,6 +41,16 @@ const app = new App({
   deferInitialization: true,
 });
 
+const giftOptions = [
+  { text: { type: "plain_text" as const, text: "Blue Gift" }, value: "blue.png" },
+  { text: { type: "plain_text" as const, text: "Green Gift" }, value: "green.png" },
+  { text: { type: "plain_text" as const, text: "Purple Gift" }, value: "purple.png" },
+  { text: { type: "plain_text" as const, text: "Red Firecracker" }, value: "redfirecracker.png" },
+  { text: { type: "plain_text" as const, text: "Yellow Firecracker" }, value: "yellowfirecracker.png" },
+  { text: { type: "plain_text" as const, text: "Blue Firecracker" }, value: "bluefirecracker.png" },
+  { text: { type: "plain_text" as const, text: "Miffy Gift" }, value: "miffy.png" },
+];
+
 
 async function getJoinedChannelIds(): Promise<string[]> {
   const ids: string[] = [];
@@ -97,7 +107,15 @@ app.message(/merry christmas/i, async ({ message, say, client }) => {
         name: "christmas_tree"
     });
 });
-
+app.message(/new years/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("Happy New Years! :firecracker:");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "christmas_tree"
+    });
+});
 app.message(/cookie/i, async ({ message, say, client }) => {
     if (message.subtype !== undefined) return;
 
@@ -135,6 +153,16 @@ app.message(/nuh uh/i, async ({ message, say, client }) => {
         channel: message.channel,
         timestamp: message.ts,
         name: "nou"
+    });
+});
+
+app.message(/ping/i, async ({ message, say, client }) => {
+    if (message.subtype !== undefined) return;
+    await say("pong!");
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "table_tennis_paddle_and_ball"
     });
 });
 
@@ -182,6 +210,12 @@ app.event("reaction_added", async ({ event, client, logger }) => {
             case "sobspin":
                 text = "Oh noes, why are you sobbing? :sob: ";
                 break;
+            case "firecracker":
+              text = ":firecracker: Pew Pew! Boom! HAHAHA :firecracker:"
+              break;
+            case "wave":
+              text = ":wave: Hi there!~"
+              break;
             default:
                 text = "Ooooo A reaction! Thanks for that!!~ :sparkling_heart: ";
                 break;
@@ -238,15 +272,7 @@ app.command("/tyobroadcast", async ({ command, ack}) => {
 });
 app.command("/tyogift", async ({ack, client, body}) => {
     await ack();
-const giftOptions = [
-  { text: { type: "plain_text" as const, text: "Blue Gift" }, value: "blue.png" },
-  { text: { type: "plain_text" as const, text: "Green Gift" }, value: "green.png" },
-  { text: { type: "plain_text" as const, text: "Purple Gift" }, value: "purple.png" },
-  { text: { type: "plain_text" as const, text: "Red Firecracker" }, value: "redfirecracker.png" },
-  { text: { type: "plain_text" as const, text: "Yellow Firecracker" }, value: "yellowfirecracker.png" },
-  { text: { type: "plain_text" as const, text: "Blue Firecracker" }, value: "bluefirecracker.png" },
-  { text: { type: "plain_text" as const, text: "Miffy Gift" }, value: "miffy.png" },
-];
+
 
      await client.views.open({
     trigger_id: body.trigger_id,
@@ -339,9 +365,10 @@ export default {
 
     if (req.method === "POST" && url.pathname.endsWith("/gift")) {
       try {
-        const body = (await req.json()) as { name?: string; message?: string };
+        const body = (await req.json()) as { name?: string; message?: string; picture?: string  };
+        const label = giftOptions.find((g) => g.value === body.picture)?.text.text;
         await broadcastToJoinedChannels(
-          `:gift: *New gift just came from ${body.name || "Anonymous"}!~*\n${body.message || ""}`
+          `Yippeee!!! *A new ${label} just came from ${body.name || "Anonymous"}!~*\n${body.message || ""}`
         );
         return new Response(JSON.stringify({ ok: true }), {
           status: 200,

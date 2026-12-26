@@ -1,6 +1,6 @@
 ## The most Epic Christmas Slack Bot Ever!
 A slack bot that introduce people and has some festive functions :3 \
-ANDDDD a full integration with https://steelyxepic.github.io/Tree-Time-/ and its respective firebase!
+ANDDDD a full integration with https://steelyxepic.github.io/Christmas-Slack-Bot/ and its respective firebase!
 Hosted with Vercel and coded in typescript
 
 <img width="1011" height="285" alt="image" src="https://github.com/user-attachments/assets/b7bff388-3dac-4e37-86a4-c6eeffde2e25" />
@@ -18,7 +18,7 @@ Hosted with Vercel and coded in typescript
 /tyobroadcast [message]: send a message to all the channels the bot is in!\n
 <img width="494" height="81" alt="image" src="https://github.com/user-attachments/assets/6dbfde62-5f73-44ec-8f03-e7ef7e1391b1" />
 
-/tyogift: Send a gift with a name and a message to https://steelyxepic.github.io/Tree-Time-/! \
+/tyogift: Send a gift with a name and a message to https://steelyxepic.github.io/Christmas-Slack-Bot/ ! \
 <img width="513" height="371" alt="image" src="https://github.com/user-attachments/assets/111ea02f-a78b-4dcf-b6a2-913e61aef62a" />
 
 
