@@ -292,7 +292,7 @@ app.view('gift_modal', async ({ ack, view }) => {
 
   const name = view.state.values.name_block?.name_input?.value ?? '';
   const message = view.state.values.message_block?.message_input?.value ?? '';
-  const gift = view.state.values.gift_block?.gift_select?.selected_option ?? 'purple.png';
+  const gift = view.state.values.gift_block?.gift_select?.selected_option?.value ?? "purple.png";
         await broadcastToJoinedChannels(
           `:gift: *New gift just came from ${name || "Anonymous"}!~*\n${message || ""}`
         );
